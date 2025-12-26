@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Predictor</title>
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #333;
+        }
+
+        
+        form {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            padding: 8px 10px;
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #2575fc;
+            outline: none;
+        }
+
+        .hint {
+            font-size: 0.85em;
+            color: #555;
+            margin-left: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #2575fc;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #6a11cb;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #d9534f;
+        }
+
+        
+        .input-container {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form action="/predict_form" method="post">
+        <h2>Customer Churn Predictor</h2>
+
+        <div class="input-container">
+            <label>Tenure: <input type="number" name="tenure" required></label>
+            <label>Age: <input type="number" name="age" required></label>
+            <label>Income: <input type="number" name="income" required></label>
+            <label>Employment (employ): <input type="number" name="employ" required></label>
+            <label>Equip: <input type="number" name="equip" required></label>
+            <label>Callcard: <input type="number" name="callcard" required></label>
+            <label>Wireless: <input type="number" name="wireless" required></label>
+            <label>Longmon: <input type="number" name="longmon" required></label>
+            <label>Tollmon: <input type="number" name="tollmon" required></label>
+            <label>Equipmon: <input type="number" name="equipmon" required></label>
+            <label>Cardmon: <input type="number" name="cardmon" required></label>
+            <label>Wiremon: <input type="number" name="wiremon" required></label>
+            <label>Longten: <input type="number" name="longten" required></label>
+            <label>Tollten: <input type="number" name="tollten" required></label>
+            <label>Cardten: <input type="number" name="cardten" required></label>
+            <label>Voice: <input type="number" name="voice" required></label>
+            <label>Pager: <input type="number" name="pager" required></label>
+            <label>Internet: <input type="number" name="internet" required></label>
+            <label>Callwait: <input type="number" name="callwait" required></label>
+            <label>Confer: <input type="number" name="confer" required></label>
+            <label>Ebill: <input type="number" name="ebill" required></label>
+            <label>Loglong: <input type="number" step="0.01" name="loglong" required></label>
+            <label>Logtoll: <input type="number" step="0.01" name="logtoll" required></label>
+            <label>Lninc: <input type="number" step="0.01" name="lninc" required></label>
+
+            <label>Address: <input type="number" name="address" required> 
+                <span class="hint">(Urban-0, Suburban-1, Rural-2)</span>
+            </label>
+            <label>Education (ed): <input type="number" name="ed" required> 
+                <span class="hint">(High School-0, College-1, Graduate-2)</span>
+            </label>
+            <label>Customer Category (custcat): <input type="number" name="custcat" required> 
+                <span class="hint">(Basic-0, Premium-1, VIP-2)</span>
+            </label>
+        </div>
+
+        <button type="submit">Predict Churn</button>
+
+        {% if error %}
+            <div class="result" style="color:red;">Error: {{ error }}</div>
+        {% endif %}
+    </form>
+</body>
+</html>
